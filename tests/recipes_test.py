@@ -13,7 +13,7 @@ genv['RAYPATH'] = rad_folders.radlib_path
 env_args = []
 for k, v in genv.items():
     env_args.append('--env')
-    env_args.append('{}="{}"'.format(k, v))
+    env_args.append('{}={}'.format(k, v))
 
 
 def run_daylight_recipe(recipe_name, extension, is_dynamic=False):
@@ -51,7 +51,7 @@ def pass_test_annual_daylight():
     run_daylight_recipe('annual-daylight', 'npy', True)
 
 
-def run_comfort_map_recipe(recipe_name):
+def run_comfort_map_recipe(recipe_name, extension):
     project_folder = './tests/assets/project folder'
     recipe_folder = './lbt_recipes/{}'.format(recipe_name.replace('-', '_'))
     inputs = './tests/assets/comfort_map_inputs.json'
@@ -69,18 +69,18 @@ def run_comfort_map_recipe(recipe_name):
     results_folder = os.path.join(sim_folder, 'results')
     temperature_folder = os.path.join(results_folder, 'temperature')
     assert os.path.isdir(temperature_folder)
-    assert os.path.isfile(os.path.join(temperature_folder, 'TestRoom_1.csv'))
-    assert os.path.isfile(os.path.join(temperature_folder, 'TestRoom_2.csv'))
+    assert os.path.isfile(os.path.join(temperature_folder, f'TestRoom_1.{extension}'))
+    assert os.path.isfile(os.path.join(temperature_folder, f'TestRoom_2.{extension}'))
     nukedir(sim_folder, True)
 
 
 def test_utci_comfort_map():
-    run_comfort_map_recipe('utci-comfort-map')
+    run_comfort_map_recipe('utci-comfort-map', 'npy')
 
 
 def pass_test_adaptive_comfort_map():
-    run_comfort_map_recipe('adaptive-comfort-map')
+    run_comfort_map_recipe('adaptive-comfort-map', 'npy')
 
 
 def pass_test_pmv_comfort_map():
-    run_comfort_map_recipe('pmv-comfort-map')
+    run_comfort_map_recipe('pmv-comfort-map', 'npy')

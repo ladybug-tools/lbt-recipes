@@ -1,5 +1,5 @@
 """
-This file is auto-generated from utci-comfort-map:0.9.15.
+This file is auto-generated from utci-comfort-map:0.9.21.
 It is unlikely that you should be editing this file directly.
 Try to edit the original recipe itself and regenerate the code.
 
@@ -125,14 +125,14 @@ class ComputeSphericalViewFactors(QueenbeeTask):
 
     @property
     def task_image(self):
-        return 'docker.io/ladybugtools/honeybee-radiance-postprocess:0.4.443'
+        return 'docker.io/ladybugtools/honeybee-radiance-postprocess:0.4.654'
 
     @property
     def image_workdir(self):
         return '/home/ladybugbot/run'
 
 
-class _SphericalViewFactor_1f915e33Orchestrator(luigi.WrapperTask):
+class _SphericalViewFactor_ba29a1f0Orchestrator(luigi.WrapperTask):
     """Runs all the tasks in this module."""
     # user input for this module
     _input_params = luigi.DictParameter()

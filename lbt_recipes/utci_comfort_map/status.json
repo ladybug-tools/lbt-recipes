@@ -1,5 +1,5 @@
 {
-  "id": "d7324627-235c-4685-9ee0-ab795e2fd678",
+  "id": "c85a17c2-1d06-4ec1-9140-4f91c85c4ff1",
   "author": {
     "id": "91d47029-1342-449f-b4ca-a6a7d9bfd9d1",
     "account_type": "user",
@@ -24,7 +24,7 @@
       "type": "MetaData",
       "annotations": {},
       "name": "utci-comfort-map",
-      "tag": "0.9.15",
+      "tag": "0.9.21",
       "app_version": null,
       "keywords": [
         "honeybee",
@@ -173,25 +173,13 @@
       },
       {
         "type": "DAGIntegerInput",
-        "annotations": {},
+        "annotations": {
+          "__default_local__": 500
+        },
         "name": "min-sensor-count",
-        "description": "The minimum number of sensors in each sensor grid after redistributing the sensors based on cpu_count. This value takes precedence over the cpu_count and can be used to ensure that the parallelization does not result in generating unnecessarily small sensor grids. The default value is set to 1, which means that the cpu_count is always respected.",
-        "default": 500,
-        "alias": [
-          {
-            "type": "DAGIntegerInputAlias",
-            "annotations": {},
-            "name": "min_sen_count",
-            "description": "Positive integer for the minimum number of sensors in each grid after redistributing the sensors based on cpu_count. This value takes precedence over the cpu_count and can be used to ensure that the parallelization does not result in generating unnecessarily small sensor grids that increase overhead. (Default: 200).",
-            "platform": [
-              "grasshopper"
-            ],
-            "handler": [],
-            "default": 200,
-            "required": false,
-            "spec": null
-          }
-        ],
+        "description": "The minimum number of sensors in each sensor grid after redistributing the sensors based on cpu_count. This value takes precedence over the cpu_count and can be used to ensure that the parallelization does not result in generating unnecessarily small sensor grids. The default value is set to 500 for local runs.",
+        "default": 1000,
+        "alias": [],
         "required": false,
         "spec": {
           "type": "integer",
@@ -312,7 +300,7 @@
                 "index": 0
               }
             ],
-            "default": "0",
+            "default": 0,
             "required": false,
             "spec": null
           },
@@ -361,7 +349,16 @@
             "platform": [
               "grasshopper"
             ],
-            "handler": [],
+            "handler": [
+              {
+                "type": "IOAliasHandler",
+                "annotations": {},
+                "language": "python",
+                "module": "pollination_handlers.inputs.radiancepar",
+                "function": "validate_rfluxmtx_params",
+                "index": 0
+              }
+            ],
             "default": "-ab 2 -ad 5000 -lw 2e-05 -dr 0",
             "required": false,
             "spec": null
@@ -508,7 +505,7 @@
         "annotations": {},
         "name": "category",
         "description": "A folder containing CSV maps of the heat/cold stress categories for each sensor grid. -5 indicates extreme cold stress. +5 indicates extreme heat stress. 0 indicates no thermal stress. This can be used to understand not just whether conditions are acceptable but how uncomfortably hot or cold they are.",
-        "from_": {
+        "from": {
           "type": "FolderReference",
           "annotations": {},
           "path": "results/condition_intensity"
@@ -532,7 +529,7 @@
         "annotations": {},
         "name": "condition",
         "description": "A folder containing CSV maps of comfort conditions for each sensor grid. -1 indicates unacceptably cold conditions. +1 indicates unacceptably hot conditions. 0 indicates neutral (comfortable) conditions.",
-        "from_": {
+        "from": {
           "type": "FolderReference",
           "annotations": {},
           "path": "results/condition"
@@ -556,7 +553,7 @@
         "annotations": {},
         "name": "csp",
         "description": "A folder containing CSV values for Cold Sensation Percent (CSP). CSP is the percentage of occupied time where thermal conditions are colder than what is considered acceptable/comfortable.",
-        "from_": {
+        "from": {
           "type": "FolderReference",
           "annotations": {},
           "path": "metrics/CSP"
@@ -616,7 +613,7 @@
         "annotations": {},
         "name": "environmental-conditions",
         "description": "A folder containing the environmental conditions that were input to the thermal comfort model. This include the MRT, air temperature, longwave MRT, shortwave MRT delta, and relative humidity.",
-        "from_": {
+        "from": {
           "type": "FolderReference",
           "annotations": {},
           "path": "initial_results/conditions"
@@ -640,7 +637,7 @@
         "annotations": {},
         "name": "hsp",
         "description": "A folder containing CSV values for Heat Sensation Percent (HSP). HSP is the percentage of occupied time where thermal conditions are hotter than what is considered acceptable/comfortable.",
-        "from_": {
+        "from": {
           "type": "FolderReference",
           "annotations": {},
           "path": "metrics/HSP"
@@ -700,7 +697,7 @@
         "annotations": {},
         "name": "tcp",
         "description": "A folder containing CSV values for Thermal Comfort Percent (TCP). TCP is the percentage of occupied time where thermal conditions are acceptable/comfortable. Note that outdoor sensors are considered always occupied.",
-        "from_": {
+        "from": {
           "type": "FolderReference",
           "annotations": {},
           "path": "metrics/TCP"
@@ -760,7 +757,7 @@
         "annotations": {},
         "name": "utci",
         "description": "A folder containing CSV maps of Universal Thermal Climate Index (UTCI) temperatures for each sensor grid. Values are in Celsius.",
-        "from_": {
+        "from": {
           "type": "FolderReference",
           "annotations": {},
           "path": "results/temperature"
@@ -918,31 +915,19 @@
       },
       {
         "type": "StepIntegerInput",
-        "annotations": {},
+        "annotations": {
+          "__default_local__": 500
+        },
         "name": "min-sensor-count",
-        "description": "The minimum number of sensors in each sensor grid after redistributing the sensors based on cpu_count. This value takes precedence over the cpu_count and can be used to ensure that the parallelization does not result in generating unnecessarily small sensor grids. The default value is set to 1, which means that the cpu_count is always respected.",
-        "default": 500,
-        "alias": [
-          {
-            "type": "DAGIntegerInputAlias",
-            "annotations": {},
-            "name": "min_sen_count",
-            "description": "Positive integer for the minimum number of sensors in each grid after redistributing the sensors based on cpu_count. This value takes precedence over the cpu_count and can be used to ensure that the parallelization does not result in generating unnecessarily small sensor grids that increase overhead. (Default: 200).",
-            "platform": [
-              "grasshopper"
-            ],
-            "handler": [],
-            "default": 200,
-            "required": false,
-            "spec": null
-          }
-        ],
+        "description": "The minimum number of sensors in each sensor grid after redistributing the sensors based on cpu_count. This value takes precedence over the cpu_count and can be used to ensure that the parallelization does not result in generating unnecessarily small sensor grids. The default value is set to 500 for local runs.",
+        "default": 1000,
+        "alias": [],
         "required": false,
         "spec": {
           "type": "integer",
           "minimum": 1
         },
-        "value": 500
+        "value": 1000
       },
       {
         "type": "StepFileInput",
@@ -1064,7 +1049,7 @@
                 "index": 0
               }
             ],
-            "default": "0",
+            "default": 0,
             "required": false,
             "spec": null
           },
@@ -1114,7 +1099,16 @@
             "platform": [
               "grasshopper"
             ],
-            "handler": [],
+            "handler": [
+              {
+                "type": "IOAliasHandler",
+                "annotations": {},
+                "language": "python",
+                "module": "pollination_handlers.inputs.radiancepar",
+                "function": "validate_rfluxmtx_params",
+                "index": 0
+              }
+            ],
             "default": "-ab 2 -ad 5000 -lw 2e-05 -dr 0",
             "required": false,
             "spec": null
@@ -1156,7 +1150,7 @@
         ],
         "required": false,
         "spec": null,
-        "value": "0"
+        "value": ""
       },
       {
         "type": "StepFileInput",
@@ -1364,12 +1358,12 @@
       }
     ],
     "message": null,
-    "started_at": "2024-10-21T12:31:27+00:00",
+    "started_at": "2026-12-30T22:33:23Z",
     "finished_at": null,
     "source": null,
     "api_version": "v1beta1",
-    "id": "d7324627-235c-4685-9ee0-ab795e2fd678_00",
-    "job_id": "d7324627-235c-4685-9ee0-ab795e2fd678",
+    "id": "c85a17c2-1d06-4ec1-9140-4f91c85c4ff1_00",
+    "job_id": "c85a17c2-1d06-4ec1-9140-4f91c85c4ff1",
     "entrypoint": null,
     "status": "Unknown",
     "steps": {}
