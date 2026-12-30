@@ -47,7 +47,7 @@ def test_daylight_factor():
     run_daylight_recipe('daylight-factor', 'res')
 
 
-def pass_test_annual_daylight():
+def test_annual_daylight():
     run_daylight_recipe('annual-daylight', 'npy', True)
 
 
@@ -78,9 +78,9 @@ def test_utci_comfort_map():
     run_comfort_map_recipe('utci-comfort-map', 'npy')
 
 
-def pass_test_adaptive_comfort_map():
+def test_adaptive_comfort_map():
     run_comfort_map_recipe('adaptive-comfort-map', 'npy')
 
 
-def pass_test_pmv_comfort_map():
+def test_pmv_comfort_map():
     run_comfort_map_recipe('pmv-comfort-map', 'npy')
