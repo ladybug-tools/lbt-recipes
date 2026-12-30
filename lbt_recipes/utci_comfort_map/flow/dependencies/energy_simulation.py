@@ -1,5 +1,5 @@
 """
-This file is auto-generated from utci-comfort-map:0.9.15.
+This file is auto-generated from utci-comfort-map:0.9.21.
 It is unlikely that you should be editing this file directly.
 Try to edit the original recipe itself and regenerate the code.
 
@@ -86,7 +86,7 @@ class CreateSimPar(QueenbeeTask):
         return False
 
     def command(self):
-        return 'honeybee-energy settings comfort-sim-par input.ddy --run-period "{run_period}" --north {north} --{filter_des_days} --output-file sim_par.json'.format(north=self.north, run_period=self.run_period, filter_des_days=self.filter_des_days)
+        return 'honeybee-energy settings comfort-sim-par input.ddy --run-period "{run_period}" --north {north} --{filter_des_days} --output-file sim_par.json'.format(run_period=self.run_period, filter_des_days=self.filter_des_days, north=self.north)
 
     def output(self):
         return {
@@ -123,7 +123,7 @@ class CreateSimPar(QueenbeeTask):
 
     @property
     def task_image(self):
-        return 'docker.io/ladybugtools/honeybee-energy:1.106.19'
+        return 'docker.io/ladybugtools/honeybee-energy:1.116.90'
 
     @property
     def image_workdir(self):
@@ -133,9 +133,9 @@ class CreateSimPar(QueenbeeTask):
 class RunEnergySimulation(QueenbeeTask):
     """Simulate Model in EnergyPlus but with a check that prevents failure for no Rooms.
 
-    This is useful if the energy simulation is an optional step within a larger
-    recipe (eg. if it's an outdoor comfort study that's only using EnergyPlus to
-    estimate outdoor surface temperatures)."""
+This is useful if the energy simulation is an optional step within a larger
+recipe (eg. if it's an outdoor comfort study that's only using EnergyPlus to
+estimate outdoor surface temperatures)."""
 
     # DAG Input parameters
     _input_params = luigi.DictParameter()
@@ -235,14 +235,14 @@ class RunEnergySimulation(QueenbeeTask):
 
     @property
     def task_image(self):
-        return 'docker.io/ladybugtools/honeybee-energy:1.106.19'
+        return 'docker.io/ladybugtools/honeybee-energy:1.116.90'
 
     @property
     def image_workdir(self):
         return '/home/ladybugbot/run'
 
 
-class _EnergySimulation_1f915e33Orchestrator(luigi.WrapperTask):
+class _EnergySimulation_ba29a1f0Orchestrator(luigi.WrapperTask):
     """Runs all the tasks in this module."""
     # user input for this module
     _input_params = luigi.DictParameter()

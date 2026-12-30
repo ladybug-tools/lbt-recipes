@@ -6,8 +6,7 @@
     "type": "MetaData",
     "annotations": {},
     "name": "utci-comfort-map",
-    "tag": "0.9.15",
-    "app_version": null,
+    "tag": "0.9.21",
     "keywords": [
       "honeybee",
       "ladybug-tools",
@@ -32,7 +31,6 @@
     "home": "https://github.com/pollination/utci-comfort-map",
     "sources": [],
     "icon": "https://raw.githubusercontent.com/ladybug-tools/artwork/master/icons_components/honeybee/png/utcimap.png",
-    "deprecated": null,
     "description": "UTCI thermal comfort map for Pollination.",
     "license": {
       "type": "License",
@@ -41,17 +39,14 @@
       "url": "https://polyformproject.org/wp-content/uploads/2020/06/PolyForm-Shield-1.0.0.txt"
     }
   },
-  "source": null,
   "inputs": [
     {
       "type": "DAGFolderInput",
       "annotations": {},
       "name": "air-speed-matrices",
       "description": "An optional folder with csv files that align with the model sensor grids. Each csv file should have the same name as the sensor grid identifier. Each csv file should contain a matrix of air speed values in m/s with one row per sensor and one column per timestep of the run period. Note that these values are not meteorological and should be AT HUMAN SUBJECT LEVEL. If specified, this overrides the wind speed input.",
-      "default": null,
       "alias": [],
-      "required": false,
-      "spec": null
+      "required": false
     },
     {
       "type": "DAGStringInput",
@@ -70,12 +65,10 @@
           ],
           "handler": [],
           "default": "--cold 9 --heat 26",
-          "required": false,
-          "spec": null
+          "required": false
         }
       ],
-      "required": false,
-      "spec": null
+      "required": false
     },
     {
       "type": "DAGIntegerInput",
@@ -94,8 +87,7 @@
           ],
           "handler": [],
           "default": 50,
-          "required": false,
-          "spec": null
+          "required": false
         }
       ],
       "required": false,
@@ -109,7 +101,6 @@
       "annotations": {},
       "name": "ddy",
       "description": "A DDY file with design days to be used for the initial sizing calculation.",
-      "default": null,
       "alias": [
         {
           "type": "DAGGenericInputAlias",
@@ -129,13 +120,10 @@
               "index": 0
             }
           ],
-          "default": null,
-          "required": true,
-          "spec": null
+          "required": true
         }
       ],
       "required": false,
-      "spec": null,
       "extensions": [
         "ddy"
       ]
@@ -145,35 +133,21 @@
       "annotations": {},
       "name": "epw",
       "description": "EPW weather file to be used for the comfort map simulation.",
-      "default": null,
       "alias": [],
       "required": true,
-      "spec": null,
       "extensions": [
         "epw"
       ]
     },
     {
       "type": "DAGIntegerInput",
-      "annotations": {},
+      "annotations": {
+        "__default_local__": 500
+      },
       "name": "min-sensor-count",
-      "description": "The minimum number of sensors in each sensor grid after redistributing the sensors based on cpu_count. This value takes precedence over the cpu_count and can be used to ensure that the parallelization does not result in generating unnecessarily small sensor grids. The default value is set to 1, which means that the cpu_count is always respected.",
-      "default": 500,
-      "alias": [
-        {
-          "type": "DAGIntegerInputAlias",
-          "annotations": {},
-          "name": "min_sen_count",
-          "description": "Positive integer for the minimum number of sensors in each grid after redistributing the sensors based on cpu_count. This value takes precedence over the cpu_count and can be used to ensure that the parallelization does not result in generating unnecessarily small sensor grids that increase overhead. (Default: 200).",
-          "platform": [
-            "grasshopper"
-          ],
-          "handler": [],
-          "default": 200,
-          "required": false,
-          "spec": null
-        }
-      ],
+      "description": "The minimum number of sensors in each sensor grid after redistributing the sensors based on cpu_count. This value takes precedence over the cpu_count and can be used to ensure that the parallelization does not result in generating unnecessarily small sensor grids. The default value is set to 500 for local runs.",
+      "default": 1000,
+      "alias": [],
       "required": false,
       "spec": {
         "type": "integer",
@@ -185,7 +159,6 @@
       "annotations": {},
       "name": "model",
       "description": "A Honeybee model in HBJSON file format.",
-      "default": null,
       "alias": [
         {
           "type": "DAGGenericInputAlias",
@@ -213,9 +186,7 @@
               "index": 0
             }
           ],
-          "default": null,
-          "required": true,
-          "spec": null
+          "required": true
         },
         {
           "type": "DAGLinkedInputAlias",
@@ -235,9 +206,7 @@
               "index": 0
             }
           ],
-          "default": null,
-          "required": true,
-          "spec": null
+          "required": true
         },
         {
           "type": "DAGGenericInputAlias",
@@ -257,13 +226,10 @@
               "index": 0
             }
           ],
-          "default": null,
-          "required": true,
-          "spec": null
+          "required": true
         }
       ],
       "required": true,
-      "spec": null,
       "extensions": [
         "json",
         "hbjson"
@@ -294,9 +260,8 @@
               "index": 0
             }
           ],
-          "default": "0",
-          "required": false,
-          "spec": null
+          "default": 0,
+          "required": false
         },
         {
           "type": "DAGLinkedInputAlias",
@@ -317,8 +282,7 @@
             }
           ],
           "default": "0",
-          "required": false,
-          "spec": null
+          "required": false
         }
       ],
       "required": false,
@@ -343,14 +307,21 @@
           "platform": [
             "grasshopper"
           ],
-          "handler": [],
+          "handler": [
+            {
+              "type": "IOAliasHandler",
+              "annotations": {},
+              "language": "python",
+              "module": "pollination_handlers.inputs.radiancepar",
+              "function": "validate_rfluxmtx_params",
+              "index": 0
+            }
+          ],
           "default": "-ab 2 -ad 5000 -lw 2e-05 -dr 0",
-          "required": false,
-          "spec": null
+          "required": false
         }
       ],
-      "required": false,
-      "spec": null
+      "required": false
     },
     {
       "type": "DAGStringInput",
@@ -378,19 +349,16 @@
             }
           ],
           "default": "",
-          "required": false,
-          "spec": null
+          "required": false
         }
       ],
-      "required": false,
-      "spec": null
+      "required": false
     },
     {
       "type": "DAGFileInput",
       "annotations": {},
       "name": "schedule",
       "description": "An optional path to a CSV file to specify the relevant times during which comfort should be evaluated. If specified, this will be used for all sensors. Values should be 0-1 separated by new line.",
-      "default": null,
       "alias": [
         {
           "type": "DAGGenericInputAlias",
@@ -410,13 +378,10 @@
               "index": 0
             }
           ],
-          "default": null,
-          "required": false,
-          "spec": null
+          "required": false
         }
       ],
       "required": false,
-      "spec": null,
       "extensions": [
         "txt",
         "csv"
@@ -439,19 +404,16 @@
           ],
           "handler": [],
           "default": "--posture seated --sharp 135 --absorptivity 0.7 --emissivity 0.95",
-          "required": false,
-          "spec": null
+          "required": false
         }
       ],
-      "required": false,
-      "spec": null
+      "required": false
     },
     {
       "type": "DAGFileInput",
       "annotations": {},
       "name": "wind-speed",
       "description": "A CSV file containing a single number for meteorological wind speed in m/s or several rows of wind speeds that align with the length of the run period. This will be used for all outdoor comfort evaluation. Note that all sensors on the indoors will always use a wind speed of 0.5 m/s, which is the lowest acceptable value for the UTCI model. If None, the EPW wind speed will be used for all outdoor sensors.",
-      "default": null,
       "alias": [
         {
           "type": "DAGGenericInputAlias",
@@ -471,13 +433,10 @@
               "index": 0
             }
           ],
-          "default": null,
-          "required": false,
-          "spec": null
+          "required": false
         }
       ],
       "required": false,
-      "spec": null,
       "extensions": [
         "txt",
         "csv"
@@ -567,7 +526,6 @@
           "type": "DAGLinkedOutputAlias",
           "annotations": {},
           "name": "CSP",
-          "description": null,
           "platform": [
             "rhino"
           ],
@@ -651,7 +609,6 @@
           "type": "DAGLinkedOutputAlias",
           "annotations": {},
           "name": "HSP",
-          "description": null,
           "platform": [
             "rhino"
           ],
@@ -711,7 +668,6 @@
           "type": "DAGLinkedOutputAlias",
           "annotations": {},
           "name": "TCP",
-          "description": null,
           "platform": [
             "rhino"
           ],

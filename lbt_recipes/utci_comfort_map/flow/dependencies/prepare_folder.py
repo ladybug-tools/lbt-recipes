@@ -1,5 +1,5 @@
 """
-This file is auto-generated from utci-comfort-map:0.9.15.
+This file is auto-generated from utci-comfort-map:0.9.21.
 It is unlikely that you should be editing this file directly.
 Try to edit the original recipe itself and regenerate the code.
 
@@ -33,8 +33,8 @@ _default_inputs = {   'air_speed_matrices': None,
 class CreateModelOccSchedules(QueenbeeTask):
     """Translate a Model's occupancy schedules into a JSON of 0/1 values.
 
-    This JSON is useful in workflows that compute thermal comfort percent,
-    daylight autonomy, etc."""
+This JSON is useful in workflows that compute thermal comfort percent,
+daylight autonomy, etc."""
 
     # DAG Input parameters
     _input_params = luigi.DictParameter()
@@ -106,7 +106,7 @@ class CreateModelOccSchedules(QueenbeeTask):
 
     @property
     def task_image(self):
-        return 'docker.io/ladybugtools/honeybee-energy:1.106.19'
+        return 'docker.io/ladybugtools/honeybee-energy:1.116.90'
 
     @property
     def image_workdir(self):
@@ -183,7 +183,7 @@ class CreateModelTransSchedules(QueenbeeTask):
 
     @property
     def task_image(self):
-        return 'docker.io/ladybugtools/honeybee-energy:1.106.19'
+        return 'docker.io/ladybugtools/honeybee-energy:1.116.90'
 
     @property
     def image_workdir(self):
@@ -247,7 +247,7 @@ class CreateSkyDome(QueenbeeTask):
 
     @property
     def task_image(self):
-        return 'docker.io/ladybugtools/honeybee-radiance:1.66.106'
+        return 'docker.io/ladybugtools/honeybee-radiance:1.66.268'
 
     @property
     def image_workdir(self):
@@ -301,7 +301,7 @@ class CreateViewFactorModifiers(QueenbeeTask):
         return False
 
     def command(self):
-        return 'honeybee-radiance view-factor modifiers model.hbjson --{include_sky}-sky --{include_ground}-ground --{grouped_shades}-shades --name scene'.format(grouped_shades=self.grouped_shades, include_sky=self.include_sky, include_ground=self.include_ground)
+        return 'honeybee-radiance view-factor modifiers model.hbjson --{include_sky}-sky --{include_ground}-ground --{grouped_shades}-shades --name scene'.format(grouped_shades=self.grouped_shades, include_ground=self.include_ground, include_sky=self.include_sky)
 
     def output(self):
         return {
@@ -345,7 +345,7 @@ class CreateViewFactorModifiers(QueenbeeTask):
 
     @property
     def task_image(self):
-        return 'docker.io/ladybugtools/honeybee-radiance:1.66.106'
+        return 'docker.io/ladybugtools/honeybee-radiance:1.66.268'
 
     @property
     def image_workdir(self):
@@ -435,10 +435,10 @@ class CreateWea(QueenbeeTask):
 class SetModifiersFromConstructions(QueenbeeTask):
     """Assign honeybee Radiance modifiers based on energy construction properties.
 
-    This includes matching properties for reflectance, absorptance and transmission.
-    Furthermore, any dynamic window constructions can be translated to dynamic
-    Radiance groups and shade transmittance schedules will be translated to
-    dynamic shade groups."""
+This includes matching properties for reflectance, absorptance and transmission.
+Furthermore, any dynamic window constructions can be translated to dynamic
+Radiance groups and shade transmittance schedules will be translated to
+dynamic shade groups."""
 
     # DAG Input parameters
     _input_params = luigi.DictParameter()
@@ -486,7 +486,7 @@ class SetModifiersFromConstructions(QueenbeeTask):
         return False
 
     def command(self):
-        return 'honeybee-energy edit modifiers-from-constructions model.hbjson --{use_visible} --{dynamic_behavior}-groups --{dynamic_shade}-groups --exterior-offset {exterior_offset} --output-file new_model.hbjson'.format(dynamic_behavior=self.dynamic_behavior, use_visible=self.use_visible, exterior_offset=self.exterior_offset, dynamic_shade=self.dynamic_shade)
+        return 'honeybee-energy edit modifiers-from-constructions model.hbjson --{use_visible} --{dynamic_behavior}-groups --{dynamic_shade}-groups --exterior-offset {exterior_offset} --output-file new_model.hbjson'.format(dynamic_shade=self.dynamic_shade, use_visible=self.use_visible, exterior_offset=self.exterior_offset, dynamic_behavior=self.dynamic_behavior)
 
     def output(self):
         return {
@@ -520,7 +520,7 @@ class SetModifiersFromConstructions(QueenbeeTask):
 
     @property
     def task_image(self):
-        return 'docker.io/ladybugtools/lbt-honeybee:0.8.5'
+        return 'docker.io/ladybugtools/lbt-honeybee:0.8.438'
 
     @property
     def image_workdir(self):
@@ -584,7 +584,7 @@ class CreateDirectSky(QueenbeeTask):
         return False
 
     def command(self):
-        return 'honeybee-radiance sky mtx sky.epw --name sky --north {north} --sky-type {sky_type} --{cumulative} --{sun_up_hours} --{output_type} --output-format {output_format} --sky-density {sky_density}'.format(cumulative=self.cumulative, output_type=self.output_type, sky_type=self.sky_type, north=self.north, sun_up_hours=self.sun_up_hours, sky_density=self.sky_density, output_format=self.output_format)
+        return 'honeybee-radiance sky mtx sky.epw --name sky --north {north} --sky-type {sky_type} --{cumulative} --{sun_up_hours} --{output_type} --output-format {output_format} --sky-density {sky_density}'.format(sky_type=self.sky_type, north=self.north, output_type=self.output_type, sun_up_hours=self.sun_up_hours, sky_density=self.sky_density, output_format=self.output_format, cumulative=self.cumulative)
 
     def requires(self):
         return {'CreateWea': CreateWea(_input_params=self._input_params)}
@@ -624,7 +624,7 @@ class CreateDirectSky(QueenbeeTask):
 
     @property
     def task_image(self):
-        return 'docker.io/ladybugtools/honeybee-radiance:1.66.106'
+        return 'docker.io/ladybugtools/honeybee-radiance:1.66.268'
 
     @property
     def image_workdir(self):
@@ -668,7 +668,7 @@ class CreateRadFolder(QueenbeeTask):
         return False
 
     def command(self):
-        return 'honeybee-radiance translate model-to-rad-folder model.hbjson --grid " {grid_filter} " --grid-check'.format(grid_filter=self.grid_filter)
+        return 'honeybee-radiance translate model-to-rad-folder model.hbjson --grid " {grid_filter} " --grid-check --create-grids'.format(grid_filter=self.grid_filter)
 
     def requires(self):
         return {'SetModifiersFromConstructions': SetModifiersFromConstructions(_input_params=self._input_params)}
@@ -713,7 +713,7 @@ class CreateRadFolder(QueenbeeTask):
 
     @property
     def task_image(self):
-        return 'docker.io/ladybugtools/honeybee-radiance:1.66.106'
+        return 'docker.io/ladybugtools/honeybee-radiance:1.66.268'
 
     @property
     def image_workdir(self):
@@ -777,7 +777,7 @@ class CreateTotalSky(QueenbeeTask):
         return False
 
     def command(self):
-        return 'honeybee-radiance sky mtx sky.epw --name sky --north {north} --sky-type {sky_type} --{cumulative} --{sun_up_hours} --{output_type} --output-format {output_format} --sky-density {sky_density}'.format(cumulative=self.cumulative, output_type=self.output_type, sky_type=self.sky_type, north=self.north, sun_up_hours=self.sun_up_hours, sky_density=self.sky_density, output_format=self.output_format)
+        return 'honeybee-radiance sky mtx sky.epw --name sky --north {north} --sky-type {sky_type} --{cumulative} --{sun_up_hours} --{output_type} --output-format {output_format} --sky-density {sky_density}'.format(sky_type=self.sky_type, north=self.north, output_type=self.output_type, sun_up_hours=self.sun_up_hours, sky_density=self.sky_density, output_format=self.output_format, cumulative=self.cumulative)
 
     def requires(self):
         return {'CreateWea': CreateWea(_input_params=self._input_params)}
@@ -817,7 +817,7 @@ class CreateTotalSky(QueenbeeTask):
 
     @property
     def task_image(self):
-        return 'docker.io/ladybugtools/honeybee-radiance:1.66.106'
+        return 'docker.io/ladybugtools/honeybee-radiance:1.66.268'
 
     @property
     def image_workdir(self):
@@ -867,7 +867,7 @@ class GenerateSunpath(QueenbeeTask):
         return False
 
     def command(self):
-        return 'gendaymtx -n -D sunpath.mtx -M suns.mod -O{output_type} -r {north} -v sky.wea'.format(north=self.north, output_type=self.output_type)
+        return 'gendaymtx -n -D sunpath.mtx -M suns.mod -O{output_type} -r {north} -v sky.wea'.format(output_type=self.output_type, north=self.north)
 
     def requires(self):
         return {'CreateWea': CreateWea(_input_params=self._input_params)}
@@ -913,7 +913,7 @@ class GenerateSunpath(QueenbeeTask):
 
     @property
     def task_image(self):
-        return 'docker.io/ladybugtools/honeybee-radiance:1.66.106'
+        return 'docker.io/ladybugtools/honeybee-radiance:1.66.268'
 
     @property
     def image_workdir(self):
@@ -1132,7 +1132,7 @@ class CreateDynamicShadeOctrees(QueenbeeTask):
 
     @property
     def task_image(self):
-        return 'docker.io/ladybugtools/honeybee-radiance:1.66.106'
+        return 'docker.io/ladybugtools/honeybee-radiance:1.66.268'
 
     @property
     def image_workdir(self):
@@ -1213,7 +1213,7 @@ class CreateOctree(QueenbeeTask):
 
     @property
     def task_image(self):
-        return 'docker.io/ladybugtools/honeybee-radiance:1.66.106'
+        return 'docker.io/ladybugtools/honeybee-radiance:1.66.268'
 
     @property
     def image_workdir(self):
@@ -1301,7 +1301,7 @@ class CreateOctreeWithSuns(QueenbeeTask):
 
     @property
     def task_image(self):
-        return 'docker.io/ladybugtools/honeybee-radiance:1.66.106'
+        return 'docker.io/ladybugtools/honeybee-radiance:1.66.268'
 
     @property
     def image_workdir(self):
@@ -1377,7 +1377,7 @@ class ParseSunUpHours(QueenbeeTask):
 
     @property
     def task_image(self):
-        return 'docker.io/ladybugtools/honeybee-radiance:1.66.106'
+        return 'docker.io/ladybugtools/honeybee-radiance:1.66.268'
 
     @property
     def image_workdir(self):
@@ -1451,7 +1451,7 @@ class SplitAirSpeedFolder(QueenbeeTask):
         return False
 
     def command(self):
-        return 'honeybee-radiance grid split-folder ./input_folder ./output_folder {cpu_count} {extension} --grid-divisor {cpus_per_grid} --min-sensor-count {min_sensor_count} --grid-info-file grid_info.json'.format(cpus_per_grid=self.cpus_per_grid, extension=self.extension, min_sensor_count=self.min_sensor_count, cpu_count=self.cpu_count)
+        return 'honeybee-radiance grid split-folder ./input_folder ./output_folder {cpu_count} {extension} --grid-divisor {cpus_per_grid} --min-sensor-count {min_sensor_count} --grid-info-file grid_info.json'.format(cpu_count=self.cpu_count, min_sensor_count=self.min_sensor_count, extension=self.extension, cpus_per_grid=self.cpus_per_grid)
 
     def requires(self):
         return {'CreateRadFolder': CreateRadFolder(_input_params=self._input_params)}
@@ -1489,7 +1489,7 @@ class SplitAirSpeedFolder(QueenbeeTask):
 
     @property
     def task_image(self):
-        return 'docker.io/ladybugtools/honeybee-radiance:1.66.106'
+        return 'docker.io/ladybugtools/honeybee-radiance:1.66.268'
 
     @property
     def image_workdir(self):
@@ -1499,10 +1499,10 @@ class SplitAirSpeedFolder(QueenbeeTask):
 class SplitGridFolder(QueenbeeTask):
     """Create new sensor grids folder with evenly distributed sensors.
 
-    This function creates a new folder with evenly distributed sensor grids. The folder
-    will include a ``_redist_info.json`` file which has the information to recreate the
-    original input files from this folder and the results generated based on the grids
-    in this folder."""
+This function creates a new folder with evenly distributed sensor grids. The folder
+will include a ``_redist_info.json`` file which has the information to recreate the
+original input files from this folder and the results generated based on the grids
+in this folder."""
 
     # DAG Input parameters
     _input_params = luigi.DictParameter()
@@ -1548,7 +1548,7 @@ class SplitGridFolder(QueenbeeTask):
         return False
 
     def command(self):
-        return 'honeybee-radiance grid split-folder ./input_folder ./output_folder {cpu_count} --grid-divisor {cpus_per_grid} --min-sensor-count {min_sensor_count}'.format(cpus_per_grid=self.cpus_per_grid, min_sensor_count=self.min_sensor_count, cpu_count=self.cpu_count)
+        return 'honeybee-radiance grid split-folder ./input_folder ./output_folder {cpu_count} --grid-divisor {cpus_per_grid} --min-sensor-count {min_sensor_count}'.format(cpu_count=self.cpu_count, min_sensor_count=self.min_sensor_count, cpus_per_grid=self.cpus_per_grid)
 
     def requires(self):
         return {'CreateRadFolder': CreateRadFolder(_input_params=self._input_params)}
@@ -1606,7 +1606,7 @@ class SplitGridFolder(QueenbeeTask):
 
     @property
     def task_image(self):
-        return 'docker.io/ladybugtools/honeybee-radiance:1.66.106'
+        return 'docker.io/ladybugtools/honeybee-radiance:1.66.268'
 
     @property
     def image_workdir(self):
@@ -1744,7 +1744,7 @@ class CopyRedistInfo(QueenbeeTask):
         return '/home/ladybugbot/run'
 
 
-class _PrepareFolder_1f915e33Orchestrator(luigi.WrapperTask):
+class _PrepareFolder_ba29a1f0Orchestrator(luigi.WrapperTask):
     """Runs all the tasks in this module."""
     # user input for this module
     _input_params = luigi.DictParameter()

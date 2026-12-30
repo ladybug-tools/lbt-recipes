@@ -1,5 +1,5 @@
 """
-This file is auto-generated from utci-comfort-map:0.9.15.
+This file is auto-generated from utci-comfort-map:0.9.21.
 It is unlikely that you should be editing this file directly.
 Try to edit the original recipe itself and regenerate the code.
 
@@ -217,7 +217,7 @@ class CreateAirTemperatureMap(QueenbeeTask):
         return False
 
     def command(self):
-        return 'ladybug-comfort map air result.sql enclosure_info.json weather.epw --run-period "{run_period}" --{metric} --{output_format} --output-file air.csv'.format(run_period=self.run_period, metric=self.metric, output_format=self.output_format)
+        return 'ladybug-comfort map air result.sql enclosure_info.json weather.epw --run-period "{run_period}" --{metric} --{output_format} --output-file air.csv'.format(metric=self.metric, run_period=self.run_period, output_format=self.output_format)
 
     def output(self):
         return {
@@ -448,7 +448,7 @@ class CreateRelHumidityMap(QueenbeeTask):
         return False
 
     def command(self):
-        return 'ladybug-comfort map air result.sql enclosure_info.json weather.epw --run-period "{run_period}" --{metric} --{output_format} --output-file air.csv'.format(run_period=self.run_period, metric=self.metric, output_format=self.output_format)
+        return 'ladybug-comfort map air result.sql enclosure_info.json weather.epw --run-period "{run_period}" --{metric} --{output_format} --output-file air.csv'.format(metric=self.metric, run_period=self.run_period, output_format=self.output_format)
 
     def output(self):
         return {
@@ -590,7 +590,7 @@ class CreateShortwaveMrtMap(QueenbeeTask):
         return False
 
     def command(self):
-        return 'ladybug-comfort map shortwave-mrt weather.epw indirect.ill direct.ill ref.ill sun-up-hours.txt --contributions dynamic --transmittance-contribs dyn_shade --trans-schedule-json trans_schedules.json --solarcal-par "{solarcal_par}" --run-period "{run_period}" --{indirect_is_total} --{output_format} --output-file shortwave.csv'.format(solarcal_par=self.solarcal_par, run_period=self.run_period, output_format=self.output_format, indirect_is_total=self.indirect_is_total)
+        return 'ladybug-comfort map shortwave-mrt weather.epw indirect.ill direct.ill ref.ill sun-up-hours.txt --contributions dynamic --transmittance-contribs dyn_shade --trans-schedule-json trans_schedules.json --solarcal-par "{solarcal_par}" --run-period "{run_period}" --{indirect_is_total} --{output_format} --output-file shortwave.csv'.format(indirect_is_total=self.indirect_is_total, run_period=self.run_period, solarcal_par=self.solarcal_par, output_format=self.output_format)
 
     def output(self):
         return {
@@ -720,7 +720,7 @@ class ProcessUtciMatrix(QueenbeeTask):
         return False
 
     def command(self):
-        return 'ladybug-comfort mtx utci air_temperature.csv rel_humidity.csv --rad-temperature-mtx rad_temperature.csv --rad-delta-mtx rad_delta.csv --wind-speed-json wind_speed.json --air-speed-mtx air_speed.csv --comfort-par "{comfort_par}" --{output_format} --folder output'.format(comfort_par=self.comfort_par, output_format=self.output_format)
+        return 'ladybug-comfort mtx utci air_temperature.csv rel_humidity.csv --rad-temperature-mtx rad_temperature.csv --rad-delta-mtx rad_delta.csv --wind-speed-json wind_speed.json --air-speed-mtx air_speed.csv --comfort-par "{comfort_par}" --{output_format} --folder output'.format(output_format=self.output_format, comfort_par=self.comfort_par)
 
     def requires(self):
         return {'CreateLongwaveMrtMap': CreateLongwaveMrtMap(_input_params=self._input_params), 'CreateShortwaveMrtMap': CreateShortwaveMrtMap(_input_params=self._input_params), 'CreateAirTemperatureMap': CreateAirTemperatureMap(_input_params=self._input_params), 'CreateRelHumidityMap': CreateRelHumidityMap(_input_params=self._input_params), 'CreateAirSpeedJson': CreateAirSpeedJson(_input_params=self._input_params)}
@@ -918,7 +918,7 @@ class ComputeTcp(QueenbeeTask):
         return '/home/ladybugbot/run'
 
 
-class _ComfortMappingEntryPoint_1f915e33Orchestrator(luigi.WrapperTask):
+class _ComfortMappingEntryPoint_ba29a1f0Orchestrator(luigi.WrapperTask):
     """Runs all the tasks in this module."""
     # user input for this module
     _input_params = luigi.DictParameter()
