@@ -74,13 +74,13 @@ def run_comfort_map_recipe(recipe_name):
     nukedir(sim_folder, True)
 
 
+def test_utci_comfort_map():
+    run_comfort_map_recipe('utci-comfort-map')
+
+
 def pass_test_adaptive_comfort_map():
     run_comfort_map_recipe('adaptive-comfort-map')
 
 
 def pass_test_pmv_comfort_map():
     run_comfort_map_recipe('pmv-comfort-map')
-
-
-def pass_test_utci_comfort_map():
-    run_comfort_map_recipe('utci-comfort-map')
